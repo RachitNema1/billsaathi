@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BillSaathi | Smart Billing</title>
+
+<style>
+:root {
+    --navy: #172554;
+    --blue: #2563eb;
+    --bg: #f1f5f9;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #dbe3ee;
+    --white: #fff;
+    --green: #15803d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+header {
+    background: var(--navy);
+    color: #fff;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.brand p {
+    margin: 5px 0 0;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+header .tag {
+    font-size: 12px;
+    background: #1e40af;
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    max-width: 1400px;
+    margin: auto;
+    min-height: calc(100vh - 76px);
+}
+
+nav {
+    background: #fff;
+    border-right: 1px solid var(--line);
+    padding: 18px 12px;
+}
+
+nav button {
+    width: 100%;
+    text-align: left;
+    background: white;
+    color: var(--ink);
+    border: 0;
+    padding: 13px 14px;
+    margin: 4px 0;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+nav button:hover,
+nav button.active {
+    background: #eff6ff;
+    color: var(--blue);
+}
+
+main {
+    padding: 24px;
+    min-width: 0;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+h2 {
+    margin: 0 0 8px;
+    color: var(--ink);
+}
+
+.sub {
+    color: var(--muted);
+    margin: 0 0 22px;
+    font-size: 14px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.card,
+.panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 2px 5px #0f172a08;
+}
+
+.card .label {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.card .value {
+    font-size: 25px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.panel {
+    margin: 16px 0;
+}
+
+.panel h3 {
+    margin: 0 0 15px;
+    font-size: 17px;
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #334155;
+    margin: 10px 0 5px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: white;
+    font-size: 14px;
+    color: var(--ink);
+}
+
+button.action {
+    background: var(--blue);
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 5px 4px 5px 0;
+}
+
+button.action.secondary {
+    background: #475569;
+}
+
+button.action.danger {
+    background: #b91c1c;
+}
+
+button.action.green {
+    background: var(--green);
+}
+
+button.action:hover {
+    filter: brightness(.94);
+}
+
+.actions {
+    margin-top: 14px;
+}
+
+.productRow {
+    display: grid;
+    grid-template-columns: 2fr .7fr 1fr .8fr .6fr;
+    gap: 9px;
+    align-items: end;
+    padding: 12px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+.productRow button {
+    margin: 0;
+    width: 100%;
+}
+
+.totals {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 15px;
+    text-align: right;
+    margin-top: 14px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th,
+td {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    text-align: left;
+}
+
+th {
+    background: #e2e8f0;
+}
+
+td {
+    background: #fff;
+}
+
+.tableWrap {
+    overflow-x: auto;
+}
+
+.empty {
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+#invoicePreview {
+    display: none;
+    background: #fff;
+    color: #111;
+    padding: 26px;
+    border: 1px solid #cbd5e1;
+    margin-top: 20px;
+}
+
+#invoicePreview h2:first-child {
+    text-align: center;
+    font-size: 25px;
+    border-bottom: 2px solid #222;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+#billShopName {
+    font-size: 24px;
+    margin: 0 0 6px;
+}
+
+#invoicePreview p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 5px 0;
+}
+
+.invoiceDetails {
+    margin: 18px 0;
+    text-align: left;
+}
+
+.invoiceTotal {
+    margin-top: 18px;
+    border: 1px solid #999;
+    padding: 15px;
+    text-align: right;
+    background: #f8fafc;
+}
+
+.invoiceTotal h2 {
+    font-size: 22px;
+}
+
+.signatureSection {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 40px;
+}
+
+.signatureBox {
+    text-align: right;
+    width: 45%;
+}
+
+.signatureLine {
+    border-top: 1px solid #555;
+    width: 180px;
+    margin: 40px 0 0 auto;
+    padding-top: 8px;
+    font-size: 12px;
+}
+
+.invoiceFooter {
+    text-align: center;
+    border-top: 1px solid #999;
+    margin-top: 24px;
+    padding-top: 12px;
+    font-weight: bold;
+}
+
+.small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.status {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* DEVELOPER PROFILE PHOTO */
+.developer-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 4px solid #2563eb;
+    display: block;
+    margin: 0 auto 20px;
+}
+
+/* RESPONSIVE DESIGN */
+@media(max-width:850px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        display: flex;
+        overflow-x: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 8px;
+    }
+
+    nav button {
+        white-space: nowrap;
+        width: auto;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid2 {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 15px;
+    }
+}
+
+@media(max-width:560px) {
+    .productRow {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    header {
+        padding: 15px;
+    }
+}
+
+/* PRINT SETTINGS */
+@page {
+    size: A4 portrait;
+    margin: 10mm;
+}
+
+@media print {
+    body {
+        background: #fff;
+    }
+
+    header,
+    nav,
+    main > .page:not(#createPage),
+    #createPage > h2,
+    #createPage > .sub,
+    #createPage > .panel:not(#invoicePanel),
+    #invoicePanel > h3,
+    #invoicePanel > .actions,
+    #invoicePanel > .small {
+        display: none !important;
+    }
+
+    .layout {
+        display: block;
+        min-height: 0;
+    }
+
+    main {
+        padding: 0;
+    }
+
+    #createPage {
+        display: block !important;
+    }
+
+    #invoicePanel {
+        border: 0;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    #invoicePreview {
+        display: block !important;
+        border: 0;
+        padding: 5mm;
+        margin: 0;
+        width: 100%;
+        font-size: 9pt;
+    }
+
+    #invoicePreview h2:first-child {
+        font-size: 20pt;
+    }
+
+    #invoicePreview table {
+        page-break-inside: auto;
+    }
+
+    #invoicePreview tr {
+        page-break-inside: avoid;
+    }
+
+    button {
+        display: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <h1>BillSaathi</h1>
+        <p>Simple billing for every business</p>
+    </div>
+
+    <span class="tag">Free Invoice & GST Billing</span>
+</header>
+
+<div class="layout">
+
+<nav>
+    <button class="active" data-page="dashboardPage">▦ Dashboard</button>
+    <button data-page="createPage">＋ Create Invoice</button>
+    <button data-page="historyPage">▤ Invoice History</button>
+    <button data-page="productsPage">□ Products</button>
+    <button data-page="settingsPage">⚙ Shop Profile</button>
+    <button data-page="aboutPage">👨‍💻 About Developer</button>
+</nav>
+
+<main>
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboardPage">
+
+<h2>Dashboard</h2>
+<p class="sub">Your business overview at a glance.</p>
+
+<div class="cards">
+    <div class="card">
+        <div class="label">Total Sales</div>
+        <div class="value" id="dashSales">₹0.00</div>
+    </div>
+
+    <div class="card">
+        <div class="label">Invoices Created</div>
+        <div class="value" id="dashInvoices">0</div>
+    </div>
+
+    <div class="card">
+        <div class="label">GST Collected</div>
+        <div class="value" id="dashGST">₹0.00</div>
+    </div>
+
+    <div class="card">
+        <div class="label">Products Saved</div>
+        <div class="value" id="dashProducts">0</div>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Quick Actions</h3>
+    <button class="action" onclick="showPage('createPage')">＋ Create New Invoice</button>
+    <button class="action secondary" onclick="showPage('historyPage')">View Invoice History</button>
+</div>
+
+<div class="panel">
+    <h3>Recent Invoices</h3>
+
+    <div class="tableWrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Invoice No.</th>
+                    <th>Date</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="recentTable"></tbody>
+        </table>
+    </div>
+</div>
+
+</section>
+
+<!-- CREATE INVOICE -->
+<section class="page" id="createPage">
+
+<h2>Create Invoice</h2>
+<p class="sub">Enter bill details, add items, then generate and save.</p>
+
+<div class="panel">
+
+<h3>Shop & Customer Details</h3>
+
+<div class="grid2">
+
+<div>
+    <label>Shop Name</label>
+    <input id="shopName" placeholder="Your shop name">
+
+    <label>Shop Address</label>
+    <input id="shopAddress" placeholder="Shop address">
+
+    <label>GSTIN (optional)</label>
+    <input id="gstin" placeholder="GSTIN">
+</div>
+
+<div>
+    <label>Contact Number</label>
+    <input id="shopContact" type="tel" placeholder="Mobile number">
+
+    <label>Email</label>
+    <input id="shopEmail" type="email" placeholder="Email address">
+
+    <label>Customer Name</label>
+    <input id="customerName" placeholder="Customer name">
+</div>
+
+</div>
+
+<div class="grid2">
+    <div>
+        <label>Invoice Number</label>
+        <input id="invoiceNumber">
+    </div>
+
+    <div>
+        <label>Invoice Date</label>
+        <input id="invoiceDate" type="date">
+    </div>
+</div>
+
+<label>Tax Type</label>
+
+<select id="taxType">
+    <option value="intra">CGST + SGST (within state)</option>
+    <option value="inter">IGST (other state)</option>
+</select>
+
+</div>
+
+<div class="panel">
+
+<h3>Product Details</h3>
+
+<div id="productList"></div>
+
+<button class="action secondary" onclick="addProductRow()">＋ Add Product</button>
+
+<div class="totals">
+
+<p>Subtotal: ₹<span id="subtotal">0.00</span></p>
+
+<p id="cgstLine">CGST: ₹<span id="cgstAmount">0.00</span></p>
+
+<p id="sgstLine">SGST: ₹<span id="sgstAmount">0.00</span></p>
+
+<p id="igstLine" style="display:none">
+    IGST: ₹<span id="igstAmount">0.00</span>
+</p>
+
+<h2>Grand Total: ₹<span id="totalAmount">0.00</span></h2>
+
+</div>
+
+<div class="actions">
+    <button class="action" onclick="generateInvoice()">Generate Invoice</button>
+    <button class="action green" onclick="saveInvoice()">Save Invoice</button>
+    <button class="action secondary" onclick="printInvoice()">Print / Save PDF</button>
+</div>
+
+<p class="small">Tip: In the print window, choose “Save as PDF” to download your invoice.</p>
+
+</div>
+
+<div class="panel" id="invoicePanel">
+
+<h3>Invoice Preview</h3>
+
+<div id="invoicePreview">
+
+<h2>TAX INVOICE</h2>
+
+<h2 id="billShopName"></h2>
+
+<p id="billShopAddress"></p>
+<p id="billGSTIN"></p>
+<p id="billShopContact"></p>
+<p id="billShopEmail"></p>
+
+<hr>
+
+<div class="invoiceDetails">
+
+<p><strong>Invoice Number:</strong> <span id="billInvoiceNumber"></span></p>
+<p><strong>Invoice Date:</strong> <span id="billInvoiceDate"></span></p>
+<p><strong>Customer Name:</strong> <span id="billCustomerName"></span></p>
+
+</div>
+
+<table>
+
+<thead>
+<tr>
+    <th>SL.</th>
+    <th>Product</th>
+    <th>Qty</th>
+    <th>Rate</th>
+    <th>GST</th>
+    <th>Total</th>
+</tr>
+</thead>
+
+<tbody id="billItems"></tbody>
+
+</table>
+
+<div class="invoiceTotal">
+
+<p>Subtotal: ₹<span id="billSubtotal"></span></p>
+
+<p id="billCGSTPreview">CGST: ₹<span id="billCGST"></span></p>
+
+<p id="billSGSTPreview">SGST: ₹<span id="billSGST"></span></p>
+
+<p id="billIGSTPreview" style="display:none">IGST: ₹<span id="billIGST"></span></p>
+
+<h2>Grand Total: ₹<span id="billGrandTotal"></span></h2>
+
+</div>
+
+<div class="signatureSection">
+
+<div>
+    <p>Customer Signature</p>
+</div>
+
+<div class="signatureBox">
+    <p>For <span id="signatureShopName"></span></p>
+    <div class="signatureLine">Authorized Signature</div>
+</div>
+
+</div>
+
+<p class="invoiceFooter">Thank you for your business!</p>
+
+</div>
+</div>
+
+</section>
+
+<!-- INVOICE HISTORY -->
+<section class="page" id="historyPage">
+
+<h2>Invoice History</h2>
+<p class="sub">Invoices saved in this browser.</p>
+
+<div class="panel">
+
+<label>Search invoice or customer</label>
+
+<input
+    id="historySearch"
+    placeholder="Type invoice number or customer name"
+    oninput="renderHistory()"
+>
+
+<div class="tableWrap">
+
+<table>
+<thead>
+<tr>
+    <th>Invoice No.</th>
+    <th>Date</th>
+    <th>Customer</th>
+    <th>Total</th>
+    <th>Action</th>
+</tr>
+</thead>
+
+<tbody id="historyTable"></tbody>
+</table>
+
+</div>
+</div>
+
+</section>
+
+<!-- PRODUCTS -->
+<section class="page" id="productsPage">
+
+<h2>Products</h2>
+<p class="sub">Save commonly used items to reuse in bills.</p>
+
+<div class="panel">
+
+<div class="grid2">
+
+<div>
+    <label>Product Name</label>
+    <input id="newProductName" placeholder="e.g. Notebook">
+</div>
+
+<div>
+    <label>Rate (₹)</label>
+    <input id="newProductPrice" type="number" min="0" step=".01" placeholder="0.00">
+</div>
+
+</div>
+
+<label>GST Rate</label>
+
+<select id="newProductGST">
+    <option>0</option>
+    <option>5</option>
+    <option>12</option>
+    <option>18</option>
+    <option>28</option>
+</select>
+
+<button class="action" onclick="saveProduct()">Save Product</button>
+
+<div class="tableWrap" style="margin-top:15px">
+
+<table>
+<thead>
+<tr>
+    <th>Name</th>
+    <th>Rate</th>
+    <th>GST</th>
+    <th>Action</th>
+</tr>
+</thead>
+
+<tbody id="productsTable"></tbody>
+</table>
+
+</div>
+</div>
+
+</section>
+
+<!-- SHOP PROFILE -->
+<section class="page" id="settingsPage">
+
+<h2>Shop Profile</h2>
+<p class="sub">Your shop details are remembered on this browser.</p>
+
+<div class="panel">
+
+<div class="grid2">
+
+<div>
+    <label>Shop Name</label>
+    <input id="profileName">
+
+    <label>Address</label>
+    <input id="profileAddress">
+
+    <label>GSTIN</label>
+    <input id="profileGSTIN">
+</div>
+
+<div>
+    <label>Contact</label>
+    <input id="profileContact">
+
+    <label>Email</label>
+    <input id="profileEmail" type="email">
+</div>
+
+</div>
+
+<button class="action green" onclick="saveProfile()">Save Shop Profile</button>
+
+<p class="small">Data is stored locally in this browser. It is not synced between devices.</p>
+
+</div>
+
+</section>
+
+<!-- ABOUT DEVELOPER -->
+<section class="page" id="aboutPage">
+
+<h2>About the Developer</h2>
+<p class="sub">Meet the creator behind BillSaathi</p>
+
+<div class="panel" style="text-align:center; max-width:600px; margin:20px auto; padding:30px;">
+
+<img
+    src="./rachit-profile.jpg"
+    alt="Rachit Nema"
+    class="developer-photo"
+>
+
+<h2 style="margin-top:20px;">Rachit Nema</h2>
+
+<p style="color:#2563eb; font-weight:bold;">
+    B.Tech Computer Science Student | Software Developer
+</p>
+
+<p>
+    Hello! I am Rachit Nema, the developer of BillSaathi.
+    I am passionate about technology, software development,
+    and building practical solutions that simplify everyday business tasks.
+</p>
+
+<p>
+    BillSaathi is designed to make billing, invoice management,
+    and business operations simple and efficient.
+</p>
+
+<h3>Connect With Me</h3>
+
+<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+
+<a href="https://github.com/" target="_blank" class="action">GitHub</a>
+
+<a href="https://www.linkedin.com/" target="_blank" class="action">LinkedIn</a>
+
+<a href="mailto:your-email@gmail.com" class="action">Email Me</a>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+</div>
+
+<script>
+const STORE = {
+    invoices: "billsaathi_invoices_v1",
+    products: "billsaathi_products_v1",
+    profile: "billsaathi_profile_v1"
+};
+
+let currentInvoice = null;
+
+function getStore(key) {
+    try {
+        return JSON.parse(localStorage.getItem(key) || "[]");
+    } catch(e) {
+        return [];
+    }
+}
+
+function setStore(key, data) {
+    localStorage.setItem(key, JSON.stringify(data));
+}
+
+function showPage(id) {
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.toggle("active", p.id === id);
+    });
+
+    document.querySelectorAll("nav button").forEach(b => {
+        b.classList.toggle("active", b.dataset.page === id);
+    });
+
+    if(id === "dashboardPage") renderDashboard();
+    if(id === "historyPage") renderHistory();
+    if(id === "productsPage") renderProducts();
+}
+
+document.querySelectorAll("nav button").forEach(b => {
+    b.addEventListener("click", () => showPage(b.dataset.page));
+});
+
+function addProductRow(name = "", price = 0, gst = 0, qty = 1) {
+
+    const row = document.createElement("div");
+
+    row.className = "productRow";
+
+    row.innerHTML = `
+        <div>
+            <label>Product</label>
+            <input class="productName" placeholder="Product name">
+        </div>
+
+        <div>
+            <label>Qty</label>
+            <input class="quantity" type="number" min="1" step="1" value="1">
+        </div>
+
+        <div>
+            <label>Rate ₹</label>
+            <input class="price" type="number" min="0" step=".01" value="0">
+        </div>
+
+        <div>
+            <label>GST %</label>
+            <select class="gstRate">
+                <option value="0">0%</option>
+                <option value="5">5%</option>
+                <option value="12">12%</option>
+                <option value="18">18%</option>
+                <option value="28">28%</option>
+            </select>
+        </div>
+
+        <div>
+            <label>&nbsp;</label>
+            <button class="action danger" type="button" onclick="removeProductRow(this)">Remove</button>
+        </div>
+    `;
+
+    row.querySelector(".productName").value = name;
+    row.querySelector(".quantity").value = qty;
+    row.querySelector(".price").value = price;
+    row.querySelector(".gstRate").value = String(gst);
+
+    document.getElementById("productList").appendChild(row);
+}
+
+function removeProductRow(btn) {
+
+    if(document.querySelectorAll(".productRow").length <= 1) {
+        alert("Keep at least one product row.");
+        return;
+    }
+
+    btn.closest(".productRow").remove();
+}
+
+function collectData() {
+
+    const ids = [
+        "shopName",
+        "shopAddress",
+        "gstin",
+        "shopContact",
+        "shopEmail",
+        "customerName",
+        "invoiceNumber",
+        "invoiceDate"
+    ];
+
+    const d = {};
+
+    ids.forEach(id => {
+        d[id] = document.getElementById(id).value.trim();
+    });
+
+    d.taxType = document.getElementById("taxType").value;
+    d.items = [];
+
+    document.querySelectorAll(".productRow").forEach((r, i) => {
+
+        d.items.push({
+            name: r.querySelector(".productName").value.trim(),
+            qty: Number(r.querySelector(".quantity").value),
+            price: Number(r.querySelector(".price").value),
+            rate: Number(r.querySelector(".gstRate").value),
+            index: i
+        });
+
+    });
+
+    return d;
+}
+
+function compute(d) {
+
+    let subtotal = 0;
+    let tax = 0;
+
+    d.items.forEach(x => {
+
+        x.base = x.qty * x.price;
+        x.tax = x.base * x.rate / 100;
+        x.total = x.base + x.tax;
+
+        subtotal += x.base;
+        tax += x.tax;
+
+    });
+
+    d.subtotal = subtotal;
+    d.tax = tax;
+
+    d.cgst = d.taxType === "intra" ? tax / 2 : 0;
+    d.sgst = d.taxType === "intra" ? tax / 2 : 0;
+    d.igst = d.taxType === "inter" ? tax : 0;
+
+    d.grand = subtotal + tax;
+
+    return d;
+}
+
+function money(n) {
+    return Number(n || 0).toFixed(2);
+}
+
+function generateInvoice() {
+
+    let d = collectData();
+
+    if(!d.shopName || !d.customerName || !d.invoiceNumber || !d.invoiceDate) {
+        alert("Please fill shop name, customer name, invoice number and date.");
+        return false;
+    }
+
+    if(!d.items.length || d.items.some(x =>
+        !x.name ||
+        !Number.isInteger(x.qty) ||
+        x.qty <= 0 ||
+        !Number.isFinite(x.price) ||
+        x.price < 0
+    )) {
+        alert("Check each product name, quantity and rate.");
+        return false;
+    }
+
+    d = compute(d);
+
+    currentInvoice = d;
+
+    fillPreview(d);
+
+    document.getElementById("invoicePreview").style.display = "block";
+
+    return true;
+}
+
+function fillPreview(d) {
+
+    const put = (id, v) => {
+        document.getElementById(id).textContent = v;
+    };
+
+    put("billShopName", d.shopName);
+    put("billShopAddress", d.shopAddress);
+    put("billGSTIN", d.gstin ? "GSTIN: " + d.gstin : "");
+    put("billShopContact", d.shopContact ? "Contact: " + d.shopContact : "");
+    put("billShopEmail", d.shopEmail ? "Email: " + d.shopEmail : "");
+
+    put("billInvoiceNumber", d.invoiceNumber);
+    put("billInvoiceDate", formatDate(d.invoiceDate));
+    put("billCustomerName", d.customerName);
+    put("signatureShopName", d.shopName);
+
+    put("billSubtotal", money(d.subtotal));
+    put("billCGST", money(d.cgst));
+    put("billSGST", money(d.sgst));
+    put("billIGST", money(d.igst));
+    put("billGrandTotal", money(d.grand));
+
+    document.getElementById("billCGSTPreview").style.display =
+        d.taxType === "intra" ? "" : "none";
+
+    document.getElementById("billSGSTPreview").style.display =
+        d.taxType === "intra" ? "" : "none";
+
+    document.getElementById("billIGSTPreview").style.display =
+        d.taxType === "inter" ? "" : "none";
+
+    const tbody = document.getElementById("billItems");
+
+    tbody.replaceChildren();
+
+    d.items.forEach((x, i) => {
+
+        const tr = document.createElement("tr");
+
+        [
+            i + 1,
+            x.name,
+            x.qty,
+            "₹" + money(x.price),
+            x.rate + "%",
+            "₹" + money(x.total)
+        ].forEach(v => {
+
+            const td = document.createElement("td");
+            td.textContent = v;
+            tr.appendChild(td);
+
+        });
+
+        tbody.appendChild(tr);
+
+    });
+
+    document.getElementById("subtotal").textContent = money(d.subtotal);
+    document.getElementById("cgstAmount").textContent = money(d.cgst);
+    document.getElementById("sgstAmount").textContent = money(d.sgst);
+    document.getElementById("igstAmount").textContent = money(d.igst);
+
+    document.getElementById("cgstLine").style.display =
+        d.taxType === "intra" ? "" : "none";
+
+    document.getElementById("sgstLine").style.display =
+        d.taxType === "intra" ? "" : "none";
+
+    document.getElementById("igstLine").style.display =
+        d.taxType === "inter" ? "" : "none";
+
+    document.getElementById("totalAmount").textContent = money(d.grand);
+}
+
+function formatDate(s) {
+
+    if(!s) return "";
+
+    const [y, m, day] = s.split("-");
+
+    return `${day}/${m}/${y}`;
+}
+
+function saveInvoice() {
+
+    if(!generateInvoice()) return;
+
+    let invoices = getStore(STORE.invoices);
+
+    const idx = invoices.findIndex(
+        x => x.invoiceNumber === currentInvoice.invoiceNumber
+    );
+
+    const record = {
+        ...currentInvoice,
+        savedAt: new Date().toISOString()
+    };
+
+    if(idx >= 0) {
+
+        if(!confirm("This invoice number already exists. Update saved invoice?")) {
+            return;
+        }
+
+        invoices[idx] = record;
+
+    } else {
+
+        invoices.unshift(record);
+
+    }
+
+    setStore(STORE.invoices, invoices);
+
+    alert("Invoice saved successfully in this browser.");
+
+    renderDashboard();
+    renderHistory();
+}
+
+function printInvoice() {
+
+    if(!currentInvoice && !generateInvoice()) return;
+
+    if(!currentInvoice) return;
+
+    document.getElementById("invoicePreview").style.display = "block";
+
+    window.print();
+}
+
+function renderDashboard() {
+
+    const inv = getStore(STORE.invoices);
+    const pro = getStore(STORE.products);
+
+    const total = inv.reduce((s, x) => s + Number(x.grand || 0), 0);
+    const tax = inv.reduce((s, x) => s + Number(x.tax || 0), 0);
+
+    document.getElementById("dashSales").textContent = "₹" + money(total);
+    document.getElementById("dashInvoices").textContent = inv.length;
+    document.getElementById("dashGST").textContent = "₹" + money(tax);
+    document.getElementById("dashProducts").textContent = pro.length;
+
+    const tb = document.getElementById("recentTable");
+
+    tb.replaceChildren();
+
+    inv.slice(0, 5).forEach(x => addInvoiceTableRow(tb, x));
+
+    if(!inv.length) {
+        tb.innerHTML = '<tr><td colspan="5" class="empty">No invoices yet. Create your first invoice.</td></tr>';
+    }
+}
+
+function addInvoiceTableRow(tb, x) {
+
+    const tr = document.createElement("tr");
+
+    [
+        x.invoiceNumber,
+        formatDate(x.invoiceDate),
+        x.customerName,
+        "₹" + money(x.grand)
+    ].forEach(v => {
+
+        const td = document.createElement("td");
+        td.textContent = v;
+        tr.appendChild(td);
+
+    });
+
+    const td = document.createElement("td");
+
+    const open = document.createElement("button");
+
+    open.className = "action secondary";
+    open.textContent = "Open";
+    open.onclick = () => loadInvoice(x);
+
+    td.appendChild(open);
+
+    const del = document.createElement("button");
+
+    del.className = "action danger";
+    del.textContent = "Delete";
+    del.onclick = () => deleteInvoice(x.invoiceNumber);
+
+    td.appendChild(del);
+
+    tr.appendChild(td);
+
+    tb.appendChild(tr);
+}
+
+function renderHistory() {
+
+    const tb = document.getElementById("historyTable");
+
+    if(!tb) return;
+
+    tb.replaceChildren();
+
+    const q = (document.getElementById("historySearch")?.value || "").toLowerCase();
+
+    const inv = getStore(STORE.invoices).filter(x =>
+        String(x.invoiceNumber).toLowerCase().includes(q) ||
+        String(x.customerName).toLowerCase().includes(q)
+    );
+
+    inv.forEach(x => addInvoiceTableRow(tb, x));
+
+    if(!inv.length) {
+        tb.innerHTML = '<tr><td colspan="5" class="empty">No matching invoices found.</td></tr>';
+    }
+}
+
+function loadInvoice(x) {
+
+    showPage("createPage");
+
+    document.getElementById("invoicePreview").style.display = "block";
+
+    [
+        "shopName",
+        "shopAddress",
+        "gstin",
+        "shopContact",
+        "shopEmail",
+        "customerName",
+        "invoiceNumber",
+        "invoiceDate",
+        "taxType"
+    ].forEach(id => {
+        document.getElementById(id).value = x[id] || "";
+    });
+
+    document.getElementById("productList").replaceChildren();
+
+    x.items.forEach(it => {
+        addProductRow(it.name, it.price, it.rate, it.qty);
+    });
+
+    currentInvoice = x;
+
+    fillPreview(x);
+}
+
+function deleteInvoice(number) {
+
+    if(!confirm("Delete invoice " + number + "?")) return;
+
+    setStore(
+        STORE.invoices,
+        getStore(STORE.invoices).filter(x => x.invoiceNumber !== number)
+    );
+
+    renderHistory();
+    renderDashboard();
+}
+
+function saveProduct() {
+
+    const name = document.getElementById("newProductName").value.trim();
+
+    const price = Number(document.getElementById("newProductPrice").value);
+
+    const rate = Number(document.getElementById("newProductGST").value);
+
+    if(!name || !Number.isFinite(price) || price < 0) {
+        alert("Enter a product name and valid rate.");
+        return;
+    }
+
+    const p = getStore(STORE.products);
+
+    p.push({
+        name,
+        price,
+        rate
+    });
+
+    setStore(STORE.products, p);
+
+    document.getElementById("newProductName").value = "";
+    document.getElementById("newProductPrice").value = "";
+
+    renderProducts();
+    renderDashboard();
+
+    alert("Product saved.");
+}
+
+function renderProducts() {
+
+    const tb = document.getElementById("productsTable");
+
+    tb.replaceChildren();
+
+    const p = getStore(STORE.products);
+
+    p.forEach((x, i) => {
+
+        const tr = document.createElement("tr");
+
+        [
+            x.name,
+            "₹" + money(x.price),
+            x.rate + "%"
+        ].forEach(v => {
+
+            const td = document.createElement("td");
+            td.textContent = v;
+            tr.appendChild(td);
+
+        });
+
+        const td = document.createElement("td");
+
+        const b = document.createElement("button");
+
+        b.className = "action danger";
+        b.textContent = "Delete";
+
+        b.onclick = () => {
+
+            if(confirm("Delete this product?")) {
+
+                const arr = getStore(STORE.products);
+
+                arr.splice(i, 1);
+
+                setStore(STORE.products, arr);
+
+                renderProducts();
+                renderDashboard();
+            }
+        };
+
+        td.appendChild(b);
+
+        tr.appendChild(td);
+
+        tb.appendChild(tr);
+
+    });
+
+    if(!p.length) {
+        tb.innerHTML = '<tr><td colspan="4" class="empty">No products saved yet.</td></tr>';
+    }
+}
+
+function saveProfile() {
+
+    const p = {
+        shopName: document.getElementById("profileName").value.trim(),
+        shopAddress: document.getElementById("profileAddress").value.trim(),
+        gstin: document.getElementById("profileGSTIN").value.trim(),
+        shopContact: document.getElementById("profileContact").value.trim(),
+        shopEmail: document.getElementById("profileEmail").value.trim()
+    };
+
+    setStore(STORE.profile, p);
+
+    applyProfile(p);
+
+    alert("Shop profile saved.");
+}
+
+function applyProfile(p) {
+
+    document.getElementById("shopName").value = p.shopName || "";
+    document.getElementById("shopAddress").value = p.shopAddress || "";
+    document.getElementById("gstin").value = p.gstin || "";
+    document.getElementById("shopContact").value = p.shopContact || "";
+    document.getElementById("shopEmail").value = p.shopEmail || "";
+
+    document.getElementById("profileName").value = p.shopName || "";
+    document.getElementById("profileAddress").value = p.shopAddress || "";
+    document.getElementById("profileGSTIN").value = p.gstin || "";
+    document.getElementById("profileContact").value = p.shopContact || "";
+    document.getElementById("profileEmail").value = p.shopEmail || "";
+}
+
+/* SET TODAY'S DATE */
+document.getElementById("invoiceDate").value =
+    new Date().toISOString().slice(0, 10);
+
+/* INITIALIZE BILLING APPLICATION */
+addProductRow();
+
+applyProfile(getStore(STORE.profile) || {});
+
+renderDashboard();
+
+renderProducts();
+
+</script>
+
+<script type="module" src="./supabase.js"></script>
+
+</body>
+</html>
